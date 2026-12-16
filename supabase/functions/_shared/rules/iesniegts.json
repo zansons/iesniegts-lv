@@ -52,7 +52,7 @@
   ],
   "deadline_check": {
     "programmes": ["tender_espd", "tender_full"],
-    "min_working_days_before_deadline": null,
+    "min_working_days_before_deadline": 5,
     "missing_text_lv": "Iesniegšanas termiņš nav norādīts. Termiņu pārbaudīsim pēc iepirkuma dokumentiem.",
     "past_text_lv": "Norādītais iesniegšanas termiņš jau ir pagājis. Ja iepirkums ir cits vai termiņš ir pagarināts, to precizēsim.",
     "today_text_lv": "Norādītais iesniegšanas termiņš ir šodien. Vai vēl paspēsim sagatavot dokumentus, izvērtēsim individuāli.",

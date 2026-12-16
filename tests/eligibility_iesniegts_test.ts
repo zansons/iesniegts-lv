@@ -14,8 +14,12 @@ Deno.test("working days skip weekends", () => {
   assertEquals(workingDaysUntil("2026-12-16", "2026-12-16"), 0);
 });
 
+Deno.test("the configured minimum is 5 working days (Žanis, 16.12.2026)", () => {
+  assertEquals(rules.deadline_check!.min_working_days_before_deadline, 5);
+});
+
 Deno.test("future deadline, minimum not set: jāprecizē", () => {
-  const r = evaluate(rules, "Pilns piedāvājums", good, now, { deadline: "2027-03-15" });
+  const r = evaluate(withMin(null), "Pilns piedāvājums", good, now, { deadline: "2027-03-15" });
   assertEquals(r.programmes[0].verdict, "unclear");
   assert(r.programmes[0].reasons_lv.some((t) => t.includes("vēl nav pienācis")));
 });

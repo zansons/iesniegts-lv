@@ -140,9 +140,9 @@ Deno.test({ name: "pretend clients (4 personas)", sanitizeOps: false, sanitizeRe
         { participation: "vienpersoniski", eis_account: "jā, ir abi", espd_experience: "jā", employees: "10 līdz 49", turnover: "1 līdz 10 milj. EUR", tax_debt: "nē" },
         "2027-03-15");
       assertEquals(res.length, 1, JSON.stringify(res));
-      // min_working_days_before_deadline is not set yet, so a future deadline stays jāprecizē
-      assertEquals(res[0].verdict, "jāprecizē", res[0].text);
-      assert(res[0].text.includes("Iesniegšanas termiņš vēl nav pienācis"), res[0].text);
+      // min_working_days_before_deadline = 5 (Žanis, 16.12.2026): a deadline months away passes
+      assertEquals(res[0].verdict, "visticamāk atbilst", res[0].text);
+      assert(res[0].text.includes("pietiekami daudz darba dienu"), res[0].text);
       assert((await page.$eval("#intake-result", (n) => n.textContent || "")).includes("tikai ar vienu klientu"), "one client per tender note shown");
       await (await page.$("#intake-result"))!.screenshot({ path: SHOTS + "/ies_p1_robologic_result_desktop.png" });
       await page.close();
