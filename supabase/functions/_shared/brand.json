@@ -1,0 +1,20 @@
+{
+  "code": "iesniegts",
+  "name": "Iesniegts",
+  "domain": "iesniegts.lv",
+  "portal_url": "https://iesniegts.lv/portals/",
+  "info_email": "info@iesniegts.lv",
+  "signature_lv": "Ar cieņu,\nŽanis Peiners, Iesniegts",
+  "ack_subject": "Jūsu pieteikums ir saņemts",
+  "ack_body_lv": "Labdien! Paldies, jūsu pieteikums ir saņemts. Mēs to izskatīsim un sazināsimies ar jums 1 darba dienas laikā. Ar cieņu, Žanis Peiners, Iesniegts",
+  "ack_body_source": "poller /workspace/mail/poller/auto_ack.py TEXT with brand Iesniegts (approved fixed confirmation); keep identical",
+  "consent_text_version": "iesniegts-form-2026-11-07",
+  "services": [
+    "Atrast man piemērotus iepirkumus",
+    "EVIPD + kvalifikācijas dokumenti",
+    "Pilns piedāvājums",
+    "Abonements - Pamata (17 €/mēn.)",
+    "Abonements - Standarta (44 €/mēn.)",
+    "Vēl nezinu, gribu konsultāciju"
+  ]
+}

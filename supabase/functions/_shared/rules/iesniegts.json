@@ -1,0 +1,138 @@
+{
+  "_comment": "Provisional check rules for iesniegts.lv (SPEC 6, Iesniegts step 2). Owned by the Iesniegts bot. Only checks that need no external data are done here: submission deadline (in the future, and at least min_working_days_before_deadline working days away when that value is set), tax debt, EIS account and e-signature. Tender qualification requirements, CPV fit and the one client per tender or lot rule (clients_tenders.csv) are checked afterwards by the bot and are never decided on the site. min_working_days_before_deadline is null until Žanis sets it (contract template placeholder {X}); until then a future deadline is shown as jāprecizē.",
+  "brand": "iesniegts",
+  "version": "2026-12-16",
+  "stale_after_days": 30,
+  "service_map": {
+    "Atrast man piemērotus iepirkumus": ["monitoring"],
+    "EVIPD + kvalifikācijas dokumenti": ["tender_espd"],
+    "Pilns piedāvājums": ["tender_full"],
+    "Abonements - Pamata (17 €/mēn.)": ["monitoring"],
+    "Abonements - Standarta (44 €/mēn.)": ["monitoring"],
+    "Vēl nezinu, gribu konsultāciju": ["tender_full", "monitoring"]
+  },
+  "no_programme_text_lv": "Jūsu vajadzību izvērtēsim individuāli.",
+  "step2": [
+    {
+      "field": "participation",
+      "label_lv": "Vai piedalāties vienpersoniski vai ar partneriem",
+      "options": ["vienpersoniski", "ar partneriem (piegādātāju apvienība)", "ar apakšuzņēmējiem", "Nezinu"]
+    },
+    {
+      "field": "eis_account",
+      "label_lv": "Vai jums ir EIS konts un e-paraksts",
+      "options": ["jā, ir abi", "ir tikai viens no tiem", "nav neviena", "Nezinu"]
+    },
+    {
+      "field": "espd_experience",
+      "label_lv": "Vai jau esat gatavojuši EVIPD",
+      "options": ["jā", "nē", "Nezinu"]
+    },
+    {
+      "field": "employees",
+      "label_lv": "Darbinieku skaits",
+      "options": ["līdz 9", "10 līdz 49", "50 līdz 249", "250 un vairāk", "Nezinu"]
+    },
+    {
+      "field": "turnover",
+      "label_lv": "Apgrozījums pēdējā gadā",
+      "options": ["līdz 100 tūkst. EUR", "100 tūkst. līdz 1 milj. EUR", "1 līdz 10 milj. EUR", "virs 10 milj. EUR", "Nezinu"]
+    },
+    {
+      "field": "tax_debt",
+      "label_lv": "Vai uzņēmumam ir nodokļu parāds",
+      "options": ["nē", "jā", "Nezinu"]
+    }
+  ],
+  "global_conditions": [],
+  "notes_lv": [
+    "Iepirkuma kvalifikācijas prasības un atbilstību jūsu darbības jomai pārbaudīsim pēc iepirkuma dokumentiem.",
+    "Vienā iepirkumā vai iepirkuma daļā strādājam tikai ar vienu klientu, tāpēc pirms darba sākšanas pārbaudīsim, vai šajā iepirkumā jau nestrādājam ar citu pretendentu.",
+    "Piedāvājumu parakstāt un EIS iesniedzat jūs paši."
+  ],
+  "deadline_check": {
+    "programmes": ["tender_espd", "tender_full"],
+    "min_working_days_before_deadline": 5,
+    "missing_text_lv": "Iesniegšanas termiņš nav norādīts. Termiņu pārbaudīsim pēc iepirkuma dokumentiem.",
+    "past_text_lv": "Norādītais iesniegšanas termiņš jau ir pagājis. Ja iepirkums ir cits vai termiņš ir pagarināts, to precizēsim.",
+    "today_text_lv": "Norādītais iesniegšanas termiņš ir šodien. Vai vēl paspēsim sagatavot dokumentus, izvērtēsim individuāli.",
+    "soon_text_lv": "Līdz iesniegšanas termiņam ir mazāk darba dienu, nekā parasti vajag kvalitatīvai sagatavošanai. Vai paspēsim, izvērtēsim individuāli.",
+    "future_unset_text_lv": "Iesniegšanas termiņš vēl nav pienācis. Vai laika pietiek kvalitatīvai sagatavošanai, izvērtēsim individuāli.",
+    "ok_text_lv": "Līdz iesniegšanas termiņam ir pietiekami daudz darba dienu."
+  },
+  "programmes": [
+    {
+      "code": "tender_espd",
+      "name_lv": "EVIPD un kvalifikācijas dokumenti",
+      "status": "open",
+      "source_url": "https://iesniegts.lv/#pakalpojumi",
+      "checked_on": "2026-12-16",
+      "conditions": [
+        {
+          "field": "tax_debt",
+          "op": "in",
+          "value": ["nē"],
+          "pass_text_lv": "Nodokļu parādu nenorādījāt.",
+          "fail_text_lv": "Norādījāt nodokļu parādu. Tas var ietekmēt dalību iepirkumā, tāpēc situāciju izvērtēsim individuāli.",
+          "unknown_text_lv": "Nodokļu parāda esību pārbaudīsim publiskajos datos.",
+          "fail_op": "warn"
+        },
+        {
+          "field": "eis_account",
+          "op": "in",
+          "value": ["jā, ir abi"],
+          "pass_text_lv": "EIS konts un e-paraksts ir.",
+          "fail_text_lv": "EIS kontu un e-parakstu vajadzēs piedāvājuma parakstīšanai un iesniegšanai. Ja to vēl nav, ieteiksim, kā tos nokārtot.",
+          "unknown_text_lv": "Vai jums ir EIS konts un e-paraksts, precizēsim.",
+          "fail_op": "warn"
+        }
+      ],
+      "facts_lv": "Sagatavojam EVIPD un kvalifikācijas dokumentus. Mazajos iepirkumos EVIPD parasti netiek prasīts, tad sagatavojam nolikumā prasītos dokumentus."
+    },
+    {
+      "code": "tender_full",
+      "name_lv": "Pilns piedāvājums",
+      "status": "open",
+      "source_url": "https://iesniegts.lv/#pakalpojumi",
+      "checked_on": "2026-12-16",
+      "conditions": [
+        {
+          "field": "tax_debt",
+          "op": "in",
+          "value": ["nē"],
+          "pass_text_lv": "Nodokļu parādu nenorādījāt.",
+          "fail_text_lv": "Norādījāt nodokļu parādu. Tas var ietekmēt dalību iepirkumā, tāpēc situāciju izvērtēsim individuāli.",
+          "unknown_text_lv": "Nodokļu parāda esību pārbaudīsim publiskajos datos.",
+          "fail_op": "warn"
+        },
+        {
+          "field": "eis_account",
+          "op": "in",
+          "value": ["jā, ir abi"],
+          "pass_text_lv": "EIS konts un e-paraksts ir.",
+          "fail_text_lv": "EIS kontu un e-parakstu vajadzēs piedāvājuma parakstīšanai un iesniegšanai. Ja to vēl nav, ieteiksim, kā tos nokārtot.",
+          "unknown_text_lv": "Vai jums ir EIS konts un e-paraksts, precizēsim.",
+          "fail_op": "warn"
+        }
+      ],
+      "facts_lv": "Sagatavojam pilnu piedāvājumu: EVIPD, kvalifikācijas dokumentus, tehnisko un finanšu piedāvājumu. Cenu nosakāt jūs."
+    },
+    {
+      "code": "monitoring",
+      "name_lv": "Iepirkumu uzraudzība",
+      "status": "open",
+      "source_url": "https://iesniegts.lv/#abonements",
+      "checked_on": "2026-12-16",
+      "conditions": [],
+      "facts_lv": "Sekojam jaunajiem iepirkumiem jūsu darbības jomā un paziņojam par piemērotajiem."
+    }
+  ],
+  "verdicts_lv": {
+    "pass": "visticamāk atbilst",
+    "unclear": "jāprecizē",
+    "fail": "visticamāk neatbilst"
+  },
+  "stale_text_lv": "Pakalpojuma aktuālos nosacījumus pārbaudīsim pirms piedāvājuma.",
+  "no_conditions_text_lv": "Piemērotību izvērtēsim pēc jūsu darbības jomas un vajadzībām.",
+  "disclaimer_lv": "Šis ir provizorisks rezultāts, kas balstīts tikai uz jūsu atbildēm. Galīgo vērtējumu sniegsim pēc pārbaudes. Uzvaru iepirkumā negarantējam: lēmumu pieņem pasūtītājs. Atbildēsim no info@iesniegts.lv 1 darba dienas laikā."
+}
