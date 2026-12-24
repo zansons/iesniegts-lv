@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://iesniegts.lv/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="lv" href="https://iesniegts.lv/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://iesniegts.lv/en.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://iesniegts.lv/ru.html"/>
@@ -41,5 +41,21 @@
     <xhtml:link rel="alternate" hreflang="lv" href="https://iesniegts.lv/privatuma-politika.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://iesniegts.lv/privacy-en.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://iesniegts.lv/privacy-ru.html"/>
+  </url>
+  <url>
+    <loc>https://iesniegts.lv/eis-piedavajuma-sagatavosana.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://iesniegts.lv/evipd-aizpildisana.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://iesniegts.lv/iepirkumu-monitorings.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://iesniegts.lv/publisko-iepirkumu-kvalifikacijas-dokumenti.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
