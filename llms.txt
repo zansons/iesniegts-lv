@@ -1,0 +1,31 @@
+# Iesniegts
+
+> Iesniegts palīdz Latvijas uzņēmumiem piedalīties publiskajos iepirkumos: atrodam piemērotus iepirkumus EIS un sagatavojam EVIPD, kvalifikācijas dokumentus un piedāvājuma melnrakstu. Uzņēmums pārskata, nosaka cenu, paraksta un iesniedz piedāvājumu no sava EIS konta.
+> Iesniegts helps Latvian companies bid for public procurement: we find suitable tenders in EIS and prepare the ESPD (EVIPD), qualification documents and a draft bid. The company reviews, prices, signs and submits from its own EIS account.
+
+Pakalpojumu sniedz Žanis Peiners. Saziņa: info@iesniegts.lv. Valodas: latviešu, angļu, krievu. Vienā iepirkumā (vai iepirkuma daļā) strādājam tikai ar vienu pretendentu. Uzvaru negarantējam.
+
+## Cenas (PVN netiek piemērots)
+- Pirmais darbs katram uzņēmumam ir bez maksas, arī bez veiksmes maksas, ja uzņēmums uzvar
+- A variants: 0 € sākumā + 8 % no līguma summas, ja noslēgts līgums ar pasūtītāju (min. 300 €, maks. 5 000 €)
+- B variants: fiksēta cena 290–490 € par piedāvājumu
+- C variants: 79–99 € fiksētā maksa + 2 % no līguma summas, ja noslēgts līgums
+- Iepirkumu monitorings: Pamata 17 € mēnesī, Standarta 44 € mēnesī
+
+## Galvenās lapas
+- Sākums: https://iesniegts.lv/
+- English: https://iesniegts.lv/en.html
+- Русский: https://iesniegts.lv/ru.html
+- EIS piedāvājuma sagatavošana: https://iesniegts.lv/eis-piedavajuma-sagatavosana.html
+- EVIPD aizpildīšana: https://iesniegts.lv/evipd-aizpildisana.html
+- Kvalifikācijas dokumenti un tehniskais piedāvājums: https://iesniegts.lv/publisko-iepirkumu-kvalifikacijas-dokumenti.html
+- Publisko iepirkumu monitorings: https://iesniegts.lv/iepirkumu-monitorings.html
+- EIS reģistrācija piegādātājiem: https://iesniegts.lv/eis-registracija-un-piekluve.html
+- Būvdarbu iepirkumu sagatavošana: https://iesniegts.lv/buvdarbu-iepirkumu-sagatavosana.html
+- Iepirkuma nolikuma pārbaude un jautājumi pasūtītājam: https://iesniegts.lv/iepirkuma-nolikuma-parbaude-un-jautajumi.html
+- Privātuma politika: https://iesniegts.lv/privatuma-politika.html
+
+## Saistītā vietne
+- Piešķirts, ES fondu un grantu pieteikumu sagatavošana: https://pieskirts.lv/
+
+Sitemap: https://iesniegts.lv/sitemap.xml
